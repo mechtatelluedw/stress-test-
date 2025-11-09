@@ -1,0 +1,144 @@
+:root{
+  --bg:#071228;
+  --panel:#041021;
+  --accent:#66ccff;
+  --danger:#ff4444;
+  --muted:#98a8b3;
+  --glass: rgba(255,255,255,0.03);
+  --gap:10px;
+  --radius:10px;
+}
+
+/* Reset-ish */
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0;
+  font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg,#030616 0%, #071228 100%);
+  color:#e6eef6;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Topbar */
+#topbar{
+  height:56px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:8px 12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));
+  border-bottom:1px solid rgba(255,255,255,0.03);
+  position:sticky; top:0; z-index:40;
+}
+.brand{display:flex; align-items:center; gap:10px}
+.brand .logo{width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#5b8cff);display:flex;align-items:center;justify-content:center;font-weight:700}
+.brand .title{font-weight:700;font-size:16px}
+.top-actions{display:flex;gap:8px;align-items:center}
+
+/* icon buttons */
+.icon-btn{
+  appearance:none;border:none;background:var(--glass);color:var(--accent);
+  width:40px;height:36px;border-radius:8px;font-size:16px;cursor:pointer;
+}
+.icon-btn:active{transform:translateY(1px)}
+
+/* Layout root */
+#root{
+  display:flex;
+  gap:12px;
+  padding:12px;
+  height:calc(100vh - 56px);
+}
+
+/* Controls panel */
+#controls{
+  width:320px;
+  min-width:240px;
+  background:var(--panel);
+  border-radius:var(--radius);
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+  transition: transform .28s ease, opacity .2s ease;
+}
+#controls.collapsed{transform:translateX(-110%);opacity:0}
+#controls .panel-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#controls .panel-row.main-buttons{justify-content:space-between}
+#controls .big{flex:1;padding:12px;border-radius:10px;border:none;background:linear-gradient(180deg,var(--accent),#3fb0ff);color:#022; font-weight:700;cursor:pointer}
+#controls .big.danger{background:linear-gradient(180deg,var(--danger),#ff6b6b);color:#fff}
+.field{display:flex;flex-direction:column;gap:6px;font-size:13px}
+.field input[type="number"], .field select{background:#081722;color:var(--accent);border:1px solid rgba(255,255,255,0.04);padding:8px;border-radius:8px}
+.field.wide{flex:1;min-width:160px}
+.panel-row.small .field{flex:1;min-width:120px}
+.presets{display:flex;gap:8px;align-items:center}
+.presets button{padding:6px 8px;border-radius:8px;border:none;background:var(--glass);color:var(--accent);cursor:pointer}
+.info{display:flex;gap:8px;justify-content:space-between;font-weight:700}
+.hints{opacity:0.85;font-size:12px;color:var(--muted)}
+
+/* Content area */
+#content{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  min-width:0;
+}
+
+/* Canvas area */
+#canvasWrapper{
+  flex:1;
+  position:relative;
+  border-radius:10px;
+  overflow:hidden;
+  background:#000;
+  display:flex;
+}
+#canvasContainer{
+  width:100%;
+  height:100%;
+  display:block;
+  touch-action:manipulation;
+}
+
+/* overlay info */
+.overlay{
+  position:absolute;left:12px;top:12px;background:rgba(0,0,0,0.5);padding:6px 10px;border-radius:8px;font-weight:600;color:var(--accent)
+}
+
+/* Charts */
+#charts{
+  display:flex;
+  gap:12px;
+  align-items:stretch;
+}
+#charts canvas{flex:1;background:linear-gradient(180deg,#061024,#041222);border-radius:8px;padding:8px;border:1px solid rgba(255,255,255,0.03)}
+
+/* Responsive behavior - mobile first adjustments */
+@media (max-width: 900px){
+  #root{flex-direction:column;padding:10px;height:calc(100vh - 56px)}
+  #controls{
+    width:100%;
+    min-width:0;
+    display:flex;
+    order:2;
+    transform:none;opacity:1;
+  }
+  #controls.collapsed{display:none}
+  #content{order:1}
+  #charts{flex-direction:column}
+  .panel-row.main-buttons{gap:8px}
+}
+
+/* touch-friendly larger tappable zones on small devices */
+@media (max-width:500px){
+  .big{padding:14px;font-size:16px}
+  .icon-btn{width:44px;height:40px}
+}
+
+/* small helpers */
+.small{font-size:12px}
+.danger{background:var(--danger);color:#fff}

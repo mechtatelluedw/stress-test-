@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Stress Tester — Responsive UI</title>
+
+  <!-- styles -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- libs (keep these for app.js) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.156.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand">
+      <div class="logo">🔥</div>
+      <div class="title">Stress Tester</div>
+    </div>
+
+    <div class="top-actions">
+      <button id="fullscreenBtn" class="icon-btn" title="Toggle Fullscreen">⤢</button>
+      <button id="controlsToggle" class="icon-btn" aria-expanded="true" title="Toggle Controls">≡</button>
+    </div>
+  </header>
+
+  <main id="root">
+    <aside id="controls" class="panel expanded" role="region" aria-label="Controls">
+      <div class="panel-row main-buttons">
+        <button id="startBtn" class="big">Start</button>
+        <button id="stopBtn" disabled class="big">Stop</button>
+        <button id="emergencyBtn" class="big danger">EMERGENCY</button>
+      </div>
+
+      <div class="panel-row">
+        <label class="field">
+          Shape
+          <select id="shapeSelect">
+            <option value="cube">Cube</option>
+            <option value="sphere">Sphere</option>
+          </select>
+        </label>
+
+        <label class="field">
+          Workload
+          <select id="workSelect">
+            <option value="both">Both</option>
+            <option value="gpu">GPU</option>
+            <option value="cpu">CPU</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="panel-row">
+        <label class="field wide">
+          Instances
+          <input id="countRange" type="range" min="100" max="50000" step="100" value="3000" aria-label="instances slider">
+          <input id="countInput" type="number" value="3000" min="100" max="50000" step="100">
+        </label>
+      </div>
+
+      <div class="panel-row small">
+        <label class="field">
+          Aggressive
+          <input id="aggMode" type="checkbox" />
+        </label>
+
+        <label class="field">
+          Max time (s)
+          <input id="maxTime" type="number" value="120" min="10" max="3600">
+        </label>
+
+        <label class="field">
+          Workers
+          <input id="workersInput" type="number" value="0" min="0" max="32" step="1" title="0 = auto">
+        </label>
+      </div>
+
+      <div class="panel-row presets">
+        <div>Presets:</div>
+        <button data-preset="low">Low</button>
+        <button data-preset="med">Medium</button>
+        <button data-preset="high">High</button>
+        <button data-preset="xtreme">Extreme</button>
+      </div>
+
+      <div class="panel-row info">
+        <div id="fpsDisplay">FPS: -</div>
+        <div id="estTemp">Est. Temp: - °C</div>
+      </div>
+
+      <div class="panel-row hints">
+        <small>Tap ≡ to hide controls on mobile. Use fullscreen for max visual impact.</small>
+      </div>
+    </aside>
+
+    <section id="content">
+      <div id="canvasWrapper">
+        <div id="canvasContainer" aria-label="Render area"></div>
+        <div id="overlayInfo" class="overlay">Press Start</div>
+      </div>
+
+      <div id="charts">
+        <canvas id="fpsChart" height="160" aria-label="FPS chart"></canvas>
+        <canvas id="tempChart" height="160" aria-label="Temperature chart"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <!-- responsive UI helper (keeps app.js intact) -->
+  <script src="ui.js"></script>
+  <!-- heavy app logic (unchanged) -->
+  <script src="app.js"></script>
+</body>
+</html>
